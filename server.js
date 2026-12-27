@@ -15,14 +15,14 @@ app.get("/", (req, res) => {
 })
 
 wss.on("connection", (socket) => {
+
     console.log("New client connected")
+    socket.send("Welcome to the server")
 
     socket.on("message", (data) => {
 
         const message = data.toString() 
-
         console.log("Received:", message) 
-
         socket.send(`Server received: ${message}`)
     })
 })
