@@ -16,6 +16,10 @@ app.get("/", (req, res) => {
 
 wss.on("connection", (socket) => {
     console.log("New client connected")
+
+    socket.on("message", (data) => {
+        console.log("Received:", data.toString())
+    })
 })
 
 server.listen(3000, () => {
