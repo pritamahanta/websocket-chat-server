@@ -19,11 +19,19 @@ wss.on("connection", (socket) => {
     console.log("New client connected")
     socket.send("Welcome to the server")
 
+    console.log("Total clients:", wss.clients.size)
+
     socket.on("message", (data) => {
 
         const message = data.toString() 
         console.log("Received:", message) 
         socket.send(`Server received: ${message}`)
+    })
+
+    socket.on("close", () => {
+
+        console.log("Client disconnected");
+        console.log("Total clients:", wss.clients.size)
     })
 })
 
