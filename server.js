@@ -1,6 +1,6 @@
 import express from "express"
 import http from "node:http"
-import { WebSocketServer } from "ws"
+import { WebSocketServer, WebSocket } from "ws"
 
 
 const app = express()
@@ -21,11 +21,26 @@ wss.on("connection", (socket) => {
 
     console.log("Total clients:", wss.clients.size)
 
+
+    // Unicasting
     socket.on("message", (data) => {
 
         const message = data.toString() 
         console.log("Received:", message) 
         socket.send(`Server received: ${message}`)
+    })
+
+    // Broadcasting
+    socket.on("message", (data) => {
+
+        const message = data.toString()
+        console.log("Received: ", message)
+
+        for(const client of wss.clients) {
+            if(client !== socket && client.readyState === WebSocket.OPEN) {
+                client.send(message);
+            }
+        }
     })
 
     socket.on("close", () => {
