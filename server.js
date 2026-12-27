@@ -18,7 +18,12 @@ wss.on("connection", (socket) => {
     console.log("New client connected")
 
     socket.on("message", (data) => {
-        console.log("Received:", data.toString())
+
+        const message = data.toString() 
+
+        console.log("Received:", message) 
+
+        socket.send(`Server received: ${message}`)
     })
 })
 
